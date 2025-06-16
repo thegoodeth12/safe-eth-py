@@ -1,0 +1,25 @@
+name: Safe Wallet Discord Notification
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  notify-discord:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Safe notification to Discord
+        run: |
+          curl -X POST "${{ https://discord.com/api/webhooks/1384032499830882454/ijOIBfKKjbdgpULAPicki2Zlch0-ADDiZTYr1tX2LhLCo3tTmRP-bbl2L-CNKUrwZgaU }}" \
+          -H "Content-Type: application/json" \
+          -d '{
+            "username": "Safe Wallet Bot",
+            "avatar_url": "https://app.safe.global/favicon.ico",
+            "embeds": [{
+              "title": "🔐 Safe Wallet Update",
+              "description": "A new transaction was proposed or confirmed.\n\n🧾 Safe: `0x...`\n🔗 [View on Safe](https://app.safe.global)",
+              "color": 5814783
+            }]
+          }'
